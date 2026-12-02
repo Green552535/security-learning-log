@@ -1,65 +1,61 @@
 # security-learning-log
-De Développeur Java à la sécurité IT / LLM - notes et labs et apprentissage pratique
+De Développeur Java à la sécurité IT / LLM — notes et labs et apprentissage pratique
 
 ## Contexte
+Développeur backend Java (4+ ans d'expérience), en montée de compétences vers la
+cybersécurité et la sécurité des systèmes IA/LLM.
 
-Développeur backend Java (4+ ans d'expérience), en montée de compétences vers la cybersécurité et la sécurité des systèmes IA/LLM, dans une optique de spécialisation freelance.
-
-**Supports de formation :**
+Supports de formation :
 - *Les bases du hacking* — Patrick Engebretson
 - OWASP Top 10 LLM 2025 — AI Security Essentials (Udemy)
 
-**Avertissement éthique** : tous les tests pratiques présentés ici sont réalisés dans un environnement de lab isolé, propriété personnelle, à but strictement pédagogique. Aucun test actif n'est effectué sur des systèmes tiers sans autorisation écrite.
+**Avertissement éthique** : tous les tests pratiques présentés ici sont réalisés
+dans un environnement de lab isolé, propriété personnelle, à but strictement
+pédagogique. Aucun test actif n'est effectué sur des systèmes tiers sans
+autorisation écrite.
 
----
+## Mon lab
+- Machine d'attaque : Ubuntu 26.04.1 LTS (poste personnel)
+- Cible : Windows 10 (ancien PC dédié)
+- Réseau : isolé via réseau invité Freebox, séparé du réseau principal
 
-##  Mon lab
-
-- **Machine d'attaque** : Ubuntu 24.04 (poste personnel)
-- **Cible** : Windows 10 (ancien PC dédié)
-- **Réseau** : isolé via réseau invité Freebox, séparé du réseau principal
-
----
-
-##  Progression
+## Progression
 
 ### Phase 1 — Reconnaissance passive (terminé)
+[Détail technique](docs/01-reconnaissance.md)
+- DNS : `dig`, `nslookup`, `whois`, transfert de zone (AXFR)
+- OSINT : `theHarvester`, `Metagoofil`, `Fierce`, `Netcraft`, `Shodan`, `Maltego`
+- Réseau local : `fping -g`, `nmap -sn`
 
-**DNS**
-- `dig`, `nslookup`, `whois` — résolution, enregistrements A/MX/TXT/NS/SOA
-- Comprendre le résolveur stub vs résolveur récursif
-- Transfert de zone (AXFR) — pourquoi c'est une faille critique si mal configuré
-
-**OSINT**
-- `theHarvester` — collecte d'emails/sous-domaines publics
-- `Metagoofil` — extraction de métadonnées de documents publics
-- `Fierce` — reconnaissance DNS semi-automatisée
-- `Netcraft`, `Shodan`, `Maltego` — prise en main des outils de cartographie
-
-**Réseau local**
-- `fping -g` — balayage rapide d'une plage réseau
-- `nmap -sn` — ping scan, identification des hôtes actifs
-
-###  Phase 2 — Scan actif (en cours)
-
-- Comprendre le protocole **TCP** et le 3-way handshake (SYN / SYN-ACK / ACK)
+### Phase 2 — Scan actif (terminé)
+- Protocole TCP et le 3-way handshake (SYN / SYN-ACK / ACK)
 - Masques de sous-réseau et segmentation réseau
-- Premiers scans **Nmap** sur la cible du lab
+- Scans Nmap : détection de version (`-sV`), détection d'OS (`-O`), scans
+  furtifs (`-sS`, `-sX`, `-sF`, `-sN`, `-sU`)
+- Scripts NSE ciblés : énumération SMB, détection de vulnérabilités
+  (ex: `smb-vuln-ms17-010` / EternalBlue)
 
-###  À venir
+### Phase 3 — Exploitation (terminé)
+- Introduction à Metasploit (`msfconsole`, `msfvenom`)
+- Génération de payloads (Meterpreter reverse TCP/HTTPS)
+- Brute-force d'identifiants : `Hydra`, `Medusa`, `NetExec`
+- Cassage de mots de passe hors-ligne : `John the Ripper`
 
-- Détection de services et d'OS avec Nmap
-- Introduction à Metasploit
+### Phase 4 — Ingénierie sociale (terminé)
+- Sniffing réseau : `Wireshark`/`tshark` (capture SMB, FTP en clair)
+- Attaques de couche 2 : MAC flooding (`macof`)
+- Usurpation d'identité email (SMTP, Postfix)
+- `Social-Engineer Toolkit (SET)` : Credential Harvester, Mass Mailer, Java
+  Applet Attack (clonage de site + certificat falsifié)
+
+### À venir
 - Sécurité LLM — OWASP Top 10 (prompt injection, data leakage, etc.)
 
----
-
 ## Outils utilisés
+`nmap` · `dig` · `whois` · `theHarvester` · `metagoofil` · `fierce` · `fping` ·
+`shodan` · `maltego` · `metasploit` (`msfconsole`/`msfvenom`) · `hydra` ·
+`medusa` · `netexec` · `john` · `wireshark`/`tshark` · `dsniff` (`macof`) ·
+`postfix` · `social-engineer-toolkit (SET)`
 
-`nmap` · `dig` · `whois` · `theHarvester` · `metagoofil` · `fierce` · `fping` · `shodan` · `maltego`
-
----
-
-##  Licence
-
+## Licence
 MIT — libre réutilisation avec attribution.
