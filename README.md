@@ -28,6 +28,7 @@ autorisation écrite.
 - Réseau local : `fping -g`, `nmap -sn`
 
 ### Phase 2 — Scan actif (terminé)
+[Détail technique](docs/02-scan-actif.md)
 - Protocole TCP et le 3-way handshake (SYN / SYN-ACK / ACK)
 - Masques de sous-réseau et segmentation réseau
 - Scans Nmap : détection de version (`-sV`), détection d'OS (`-O`), scans
@@ -36,12 +37,14 @@ autorisation écrite.
   (ex: `smb-vuln-ms17-010` / EternalBlue)
 
 ### Phase 3 — Exploitation (terminé)
+[Détail technique](docs/03-exploitation.md)
 - Introduction à Metasploit (`msfconsole`, `msfvenom`)
 - Génération de payloads (Meterpreter reverse TCP/HTTPS)
 - Brute-force d'identifiants : `Hydra`, `Medusa`, `NetExec`
 - Cassage de mots de passe hors-ligne : `John the Ripper`
 
 ### Phase 4 — Ingénierie sociale (terminé)
+[Détail technique](docs/04-ingenierie-sociale.md)
 - Sniffing réseau : `Wireshark`/`tshark` (capture SMB, FTP en clair)
 - Attaques de couche 2 : MAC flooding (`macof`)
 - Usurpation d'identité email (SMTP, Postfix)
